@@ -3,8 +3,6 @@
 	package rangeexpander.com;
 	import java.util.*;
 
-	
-
 	public class Stage5RangeExpander {
 
 	    // method to expand input into numbers
