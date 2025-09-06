@@ -1,64 +1,55 @@
+
 package rangeexpander.com;
-import java.util.*;
+import java.util.ArrayList;
+import java.util.List;
+import java.util.Scanner;
 
-public class Stage2RangeExpander {
+// Stage 2 class
+// This stage removes spaces and ignores empty parts
+ public class Stage2RangeExpander {
 
-    // expand numbers and ranges
-    public static List<Integer> expandRange(String text) {
-        List<Integer> nums = new ArrayList<>();
+    public List<Integer> expand(String input) {
+        List<Integer> result = new ArrayList<>();
 
-        if (text == null || text.length() == 0) {
-            return nums; 
-        }
+        // Seperated input by commas
+        String[] parts = input.split(",");
 
-        // seprated  by comma
-        String[] tokens = text.split(",");
+        for (String part : parts) {
+            part = part.trim();  // remove extra spaces
 
-        for (int i = 0; i < tokens.length; i++) {
-            String token = tokens[i].trim();
-            if (token.isEmpty()) 
-            	continue;
+            if (part.isEmpty()) {
+                continue;  // skip empty values
+            }
 
-            if (token.contains("-")) { 
-                String[] range = token.split("-");
-                if (range.length != 2) {
-                    System.out.println("Bad range: " + token);
-                    continue;
+            if (part.contains("-")) {
+                // It is a range
+                String[] bounds = part.split("-");
+                int start = Integer.parseInt(bounds[0].trim());
+                int end = Integer.parseInt(bounds[1].trim());
+
+                // Add numbers in range
+                for (int i = start; i <= end; i++) {
+                    result.add(i);
                 }
-                int start, end;
-                try {
-                    start = Integer.parseInt(range[0].trim());
-                    end = Integer.parseInt(range[1].trim());
-                } catch (Exception e) {
-                    System.out.println("Invalid number in: " + token);
-                    continue;
-                }
-                for (int n = start; n <= end; n++) {
-                    nums.add(n);
-                }
-            } else { // single number
-                try {
-                    nums.add(Integer.parseInt(token));
-                } catch (Exception e) {
-                    System.out.println("Invalid token: " + token);
-                }
+            } else {
+                // Single number
+                result.add(Integer.parseInt(part));
             }
         }
 
-        return nums;
+        return result;
     }
+
+
 
     public static void main(String[] args) {
         Scanner sc = new Scanner(System.in);
 
-        System.out.print("Enter ranges/numbers: ");
-        String input = sc.nextLine().trim();
-
-        // remove quotes if user typed them
-        input = input.replace("\"", "").replace("'", "");
-
-        List<Integer> ans = expandRange(input);
-        System.out.println("Expanded numbers: " + ans);
+        System.out.print("Enter numbers and ranges: ");
+        String input = sc.nextLine();
+        input = input.replace("\"", "").replace("'", "").trim();
+        Stage2RangeExpander expander = new Stage2RangeExpander();
+        System.out.println("Expanded list: " + expander.expand(input));
 
         sc.close();
     }
